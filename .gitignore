@@ -1,0 +1,41 @@
+# ── secrets ──────────────────────────────────────────────────────────────────
+.env
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+.venv/
+venv/
+env/
+
+# ── PyInstaller ───────────────────────────────────────────────────────────────
+*.spec
+# keep our hand-written spec:
+!pdf_to_md.spec
+
+# ── tool temp output ──────────────────────────────────────────────────────────
+# directories created by pdf_to_md.py during processing
+tmp_*/
+
+# ── generated files (not source) ─────────────────────────────────────────────
+*.md
+# keep example/docs:
+!README.md
+
+# ── images ───────────────────────────────────────────────────────────────────
+*.jpg
+*.jpeg
+*.png
+
+# ── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
