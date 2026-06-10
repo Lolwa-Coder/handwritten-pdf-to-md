@@ -50,7 +50,10 @@ def _load_dotenv():
                         continue
                     key, _, val = line.partition("=")
                     key = key.strip()
-                    val = val.strip().strip('"').strip("'")
+                    val = val.strip()
+                    if (val.startswith('"') and val.endswith('"')) or \
+                       (val.startswith("'") and val.endswith("'")):
+                        val = val[1:-1]
                     os.environ.setdefault(key, val)
             break
 
@@ -221,7 +224,9 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     # ── temp dirs ─────────────────────────────────────────────────────────────
-    tmp_dir = output_path.parent / f"tmp_{pdf_path.stem}"
+    # Sanitise pdf stem to prevent path traversal (e.g. "../../evil" filenames)
+    safe_stem = "".join(c if c.isalnum() or c in "-_." else "_" for c in pdf_path.stem)
+    tmp_dir = output_path.parent / f"tmp_{safe_stem}"
     img_dir = tmp_dir / "images"
     md_dir  = tmp_dir / "batches"
     img_dir.mkdir(parents=True, exist_ok=True)
